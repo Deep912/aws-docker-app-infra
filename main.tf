@@ -20,22 +20,22 @@ resource "aws_security_group" "web_sg" {
 
   }
   ingress {
-    from_port = 22
-    to_port = 22
-    protocol = "tcp"
-    cidr_blocks =["123.201.67.27/32"]
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["123.201.67.27/32"]
   }
 
 }
 
 resource "aws_instance" "web_server" {
-  ami                    = "ami-02fffd5f990bcc920"
-  instance_type          = var.instance_type
-  vpc_security_group_ids = [aws_security_group.web_sg.id]
-  key_name = aws_key_pair.deployer.key_name
-  user_data = file("${path.module}/scripts/setup.sh")
+  ami                         = "ami-02fffd5f990bcc920"
+  instance_type               = var.instance_type
+  vpc_security_group_ids      = [aws_security_group.web_sg.id]
+  key_name                    = aws_key_pair.deployer.key_name
+  user_data                   = file("${path.module}/scripts/setup.sh")
   user_data_replace_on_change = true
-  tags                   = { name = "terraform_web_server" }
+  tags                        = { name = "terraform_web_server" }
 
 }
 
