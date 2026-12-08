@@ -1,0 +1,28 @@
+name: Terraform CI Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    name: Format & Validate Terraform
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: setup terraform
+        uses: hashicorp/setup-terraform@v3
+    
+      - name: Check Terraform Formatting
+        run: terraform fmt -check --recursive
+     
+      - name: terraform init
+        run: terraform init -backend=false
+    
+      - name: validate terraform syntax
+        run: terraform validate
