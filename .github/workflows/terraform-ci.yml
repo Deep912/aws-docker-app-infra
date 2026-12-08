@@ -8,10 +8,17 @@ on:
 
 jobs:
   validate:
-    name: Format & Validate Terraform
+    name: Format, Validate & plan infra
     runs-on: ubuntu-latest
 
     steps:
+      - name: Setup AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+    
       - name: Checkout Repository Code
         uses: actions/checkout@v4
 
@@ -22,7 +29,10 @@ jobs:
         run: terraform fmt -check --recursive
      
       - name: terraform init
-        run: terraform init -backend=false
+        run: terraform init 
     
       - name: validate terraform syntax
         run: terraform validate
+
+      - name: run plan command
+        run: terraform plan
